@@ -1,0 +1,3 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE courses(id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT NOT NULL, age INTEGER, course_id INTEGER REFERENCES courses(id));

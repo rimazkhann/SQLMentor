@@ -1,0 +1,9 @@
+.venv/
+.env
+instance/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+SQLMentor.zip
+.submission-*.zip

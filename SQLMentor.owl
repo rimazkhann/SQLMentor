@@ -1,0 +1,2257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:sql="https://example.org/ontologies/sql-tutor#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:ObjectProperty rdf:about="https://example.org/ontologies/sql-tutor#hasExercise">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:range rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>hasExercise</rdfs:label>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="https://example.org/ontologies/sql-tutor#assessesConcept">
+        <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:range rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+        <rdfs:label>assessesConcept</rdfs:label>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontologies/sql-tutor#hasHint">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:range rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>hasHint</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#resourceText">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>resourceText</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#hintOrder">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label>hintOrder</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#errorPattern">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>errorPattern</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#feedbackText">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>feedbackText</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#estimatedMinutes">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label>estimatedMinutes</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#difficultyScore">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label>difficultyScore</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:Ontology rdf:about="https://example.org/ontologies/sql-tutor">
+    <rdfs:label xml:lang="en">SQLMentor — SQL Learning Ontology</rdfs:label>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <rdfs:comment xml:lang="en">Educational prerequisite graph for read-only SQLite practice. Prerequisites are pedagogical, not SQL grammar constraints. Learner mastery and recommendation decisions require application logic.</rdfs:comment>
+    <rdfs:comment>Practice schema: students(id INTEGER, name TEXT, age INTEGER, course_id INTEGER); courses(id INTEGER, name TEXT). Exercises use SQLite SQL. Sample learner is fictional. Error patterns are illustrative, not definitive diagnoses.</rdfs:comment>
+  </owl:Ontology>
+  <owl:ObjectProperty rdf:about="https://example.org/ontologies/sql-tutor#indicatesKnowledgeGap">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:range rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:label>indicatesKnowledgeGap</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontologies/sql-tutor#masteredConcept">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#Learner"/>
+    <rdfs:range rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:label>masteredConcept</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontologies/sql-tutor#hasMisconception">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:range rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>hasMisconception</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#conceptName">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>conceptName</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontologies/sql-tutor#hasDirectPrerequisite">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:range rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:label>hasDirectPrerequisite</rdfs:label>
+    <rdfs:subPropertyOf>
+      <owl:ObjectProperty rdf:about="https://example.org/ontologies/sql-tutor#hasPrerequisite">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+        <rdfs:range rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+        <rdfs:label>hasPrerequisite</rdfs:label>
+        <owl:inverseOf rdf:resource="https://example.org/ontologies/sql-tutor#isPrerequisiteOf"/>
+      </owl:ObjectProperty>
+    </rdfs:subPropertyOf>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontologies/sql-tutor#hasResource">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:range rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>hasResource</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#expectedQuery">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>expectedQuery</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#hintText">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>hintText</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontologies/sql-tutor#hasDifficulty">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:range rdf:resource="https://example.org/ontologies/sql-tutor#LearningLevel"/>
+    <rdfs:label>hasDifficulty</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#questionText">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>questionText</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#DemoLearner">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Learner"/>
+    <rdfs:label>Demonstration learner (fictional)</rdfs:label>
+    <sql:masteredConcept>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#FROM">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#BasicConcept"/>
+        <rdfs:label>FROM</rdfs:label>
+        <sql:conceptName>FROM</sql:conceptName>
+        <sql:description>FROM identifies the source table.</sql:description>
+        <sql:syntaxExample>SELECT * FROM students;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Beginner"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_FROM"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_FROM"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_FROM_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_FROM_2"/>
+      </owl:NamedIndividual>
+    </sql:masteredConcept>
+    <sql:masteredConcept>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#SELECT">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#BasicConcept"/>
+        <rdfs:label>SELECT</rdfs:label>
+        <sql:conceptName>SELECT</sql:conceptName>
+        <sql:description>SELECT chooses the columns returned by a query.</sql:description>
+        <sql:syntaxExample>SELECT name FROM students;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Beginner"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#FROM"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_SELECT"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_SELECT"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_SELECT_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_SELECT_2"/>
+      </owl:NamedIndividual>
+    </sql:masteredConcept>
+  </owl:NamedIndividual>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#description">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>description</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#syntaxExample">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>syntaxExample</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontologies/sql-tutor#requiresOrdering">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label>requiresOrdering</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_DISTINCT_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>List unique student ages.</rdfs:label>
+    <sql:questionText>List unique student ages.</sql:questionText>
+    <sql:expectedQuery>SELECT DISTINCT age FROM students;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#DISTINCT">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#BasicConcept"/>
+        <rdfs:label>DISTINCT</rdfs:label>
+        <sql:conceptName>DISTINCT</sql:conceptName>
+        <sql:description>DISTINCT removes duplicate result rows.</sql:description>
+        <sql:syntaxExample>SELECT DISTINCT age FROM students;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Beginner"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_DISTINCT"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_DISTINCT"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_DISTINCT_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_DISTINCT_2"/>
+      </owl:NamedIndividual>
+    </sql:assessesConcept>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_DISTINCT_1_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_DISTINCT_1_1</rdfs:label>
+        <sql:hintText>Think about the DISTINCT concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_DISTINCT_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_DISTINCT_1_2</rdfs:label>
+        <sql:hintText>Place DISTINCT immediately after SELECT.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_DISTINCT_1_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_DISTINCT_1_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT DISTINCT age FROM students;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#LIKE">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#FilteringConcept"/>
+    <rdfs:label>LIKE</rdfs:label>
+    <sql:conceptName>LIKE</sql:conceptName>
+    <sql:description>LIKE matches text patterns; percent matches zero or more characters.</sql:description>
+    <sql:syntaxExample>SELECT * FROM students WHERE name LIKE 'A%';</sql:syntaxExample>
+    <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:difficultyScore>
+    <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sql:estimatedMinutes>
+    <sql:hasDifficulty>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Beginner">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningLevel"/>
+        <rdfs:label>Beginner</rdfs:label>
+      </owl:NamedIndividual>
+    </sql:hasDifficulty>
+    <sql:hasDirectPrerequisite>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#WHERE">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#FilteringConcept"/>
+        <rdfs:label>WHERE</rdfs:label>
+        <sql:conceptName>WHERE</sql:conceptName>
+        <sql:description>WHERE filters rows using a condition.</sql:description>
+        <sql:syntaxExample>SELECT * FROM students WHERE age &gt; 20;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Beginner"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_WHERE"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_WHERE"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_WHERE_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_WHERE_2"/>
+      </owl:NamedIndividual>
+    </sql:hasDirectPrerequisite>
+    <sql:hasResource>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_LIKE">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+        <rdfs:label>Resource_LIKE</rdfs:label>
+        <sql:resourceText>LIKE matches text patterns; percent matches zero or more characters. Example: SELECT * FROM students WHERE name LIKE 'A%';</sql:resourceText>
+      </owl:NamedIndividual>
+    </sql:hasResource>
+    <sql:hasMisconception>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_LIKE">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+        <rdfs:label>Incorrect wildcard placement</rdfs:label>
+        <sql:feedbackText>Use % on the side where arbitrary characters are allowed.</sql:feedbackText>
+        <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#LIKE"/>
+      </owl:NamedIndividual>
+    </sql:hasMisconception>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_LIKE_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Find students whose name starts with A.</rdfs:label>
+        <sql:questionText>Find students whose name starts with A.</sql:questionText>
+        <sql:expectedQuery>SELECT * FROM students WHERE name LIKE 'A%';</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#LIKE"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LIKE_1_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LIKE_1_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LIKE_1_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_LIKE_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Find student names ending in a.</rdfs:label>
+        <sql:questionText>Find student names ending in a.</sql:questionText>
+        <sql:expectedQuery>SELECT * FROM students WHERE name LIKE '%a';</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#LIKE"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LIKE_2_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LIKE_2_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LIKE_2_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_CTE_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Use a CTE to return names of students younger than 21.</rdfs:label>
+    <sql:questionText>Use a CTE to return names of students younger than 21.</sql:questionText>
+    <sql:expectedQuery>WITH younger AS (SELECT * FROM students WHERE age &lt; 21) SELECT name FROM younger;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#CTE">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#AdvancedConcept"/>
+        <rdfs:label>CTE</rdfs:label>
+        <sql:conceptName>CTE</sql:conceptName>
+        <sql:description>A common table expression names a temporary query using WITH.</sql:description>
+        <sql:syntaxExample>WITH adults AS (SELECT * FROM students WHERE age &gt;= 21) SELECT name FROM adults;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Advanced"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#SUBQUERY"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_CTE"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_CTE"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_CTE_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_CTE_2"/>
+      </owl:NamedIndividual>
+    </sql:assessesConcept>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_CTE_2_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_CTE_2_1</rdfs:label>
+        <sql:hintText>Think about the CTE concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_CTE_2_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_CTE_2_2</rdfs:label>
+        <sql:hintText>Define the named query in parentheses, then select from it.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_CTE_2_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_CTE_2_3</rdfs:label>
+        <sql:hintText>Reference solution: WITH younger AS (SELECT * FROM students WHERE age &lt; 21) SELECT name FROM younger;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_SUBQUERY">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Incorrect subquery result shape</rdfs:label>
+    <sql:feedbackText>The inner aggregate query returns one value for comparison.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#SUBQUERY">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#AdvancedConcept"/>
+        <rdfs:label>SUBQUERY</rdfs:label>
+        <sql:conceptName>SUBQUERY</sql:conceptName>
+        <sql:description>A subquery is a query nested inside another query.</sql:description>
+        <sql:syntaxExample>SELECT name FROM students WHERE age &gt; (SELECT AVG(age) FROM students);</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Advanced"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#WHERE"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#AVG"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_SUBQUERY"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_SUBQUERY"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_SUBQUERY_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_SUBQUERY_2"/>
+      </owl:NamedIndividual>
+    </sql:indicatesKnowledgeGap>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_UNION">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Mismatched result columns</rdfs:label>
+    <sql:feedbackText>Both SELECT statements must return the same number of columns.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#UNION">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#AdvancedConcept"/>
+        <rdfs:label>UNION</rdfs:label>
+        <sql:conceptName>UNION</sql:conceptName>
+        <sql:description>UNION combines compatible result sets and removes duplicates.</sql:description>
+        <sql:syntaxExample>SELECT name FROM students UNION SELECT name FROM courses;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Advanced"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#DISTINCT"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_UNION"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_UNION"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_UNION_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_UNION_2"/>
+      </owl:NamedIndividual>
+    </sql:indicatesKnowledgeGap>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_COUNT_1_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_COUNT_1_2</rdfs:label>
+    <sql:hintText>Use COUNT(*) with a filter when needed.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_IN_1_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_IN_1_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT * FROM students WHERE age IN (19, 21);</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_BETWEEN_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_BETWEEN_2_1</rdfs:label>
+    <sql:hintText>Think about the BETWEEN concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#MIN">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#AggregationConcept"/>
+    <rdfs:label>MIN</rdfs:label>
+    <sql:conceptName>MIN</sql:conceptName>
+    <sql:description>MIN returns the smallest non-null value.</sql:description>
+    <sql:syntaxExample>SELECT MIN(age) FROM students;</sql:syntaxExample>
+    <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:difficultyScore>
+    <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</sql:estimatedMinutes>
+    <sql:hasDifficulty>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Intermediate">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningLevel"/>
+        <rdfs:label>Intermediate</rdfs:label>
+      </owl:NamedIndividual>
+    </sql:hasDifficulty>
+    <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+    <sql:hasResource>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_MIN">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+        <rdfs:label>Resource_MIN</rdfs:label>
+        <sql:resourceText>MIN returns the smallest non-null value. Example: SELECT MIN(age) FROM students;</sql:resourceText>
+      </owl:NamedIndividual>
+    </sql:hasResource>
+    <sql:hasMisconception>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_MIN">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+        <rdfs:label>Confusing minimum and maximum</rdfs:label>
+        <sql:feedbackText>Use MIN for the smallest value.</sql:feedbackText>
+        <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#MIN"/>
+      </owl:NamedIndividual>
+    </sql:hasMisconception>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_MIN_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Find the youngest student age.</rdfs:label>
+        <sql:questionText>Find the youngest student age.</sql:questionText>
+        <sql:expectedQuery>SELECT MIN(age) FROM students;</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#MIN"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_MIN_1_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_MIN_1_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_MIN_1_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_MIN_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Find the youngest age in course 1.</rdfs:label>
+        <sql:questionText>Find the youngest age in course 1.</sql:questionText>
+        <sql:expectedQuery>SELECT MIN(age) FROM students WHERE course_id = 1;</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#MIN"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_MIN_2_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_MIN_2_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_MIN_2_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_LEFT_JOIN">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Losing unmatched rows</rdfs:label>
+    <sql:feedbackText>Put the table whose rows must be preserved on the left.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#LEFT_JOIN">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#JoinConcept"/>
+        <rdfs:label>LEFT JOIN</rdfs:label>
+        <sql:conceptName>LEFT JOIN</sql:conceptName>
+        <sql:description>LEFT JOIN keeps every left-table row, even without a match.</sql:description>
+        <sql:syntaxExample>SELECT s.name, c.name FROM students s LEFT JOIN courses c ON s.course_id = c.id;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Intermediate"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#INNER_JOIN"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_LEFT_JOIN"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_LEFT_JOIN"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_LEFT_JOIN_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_LEFT_JOIN_2"/>
+      </owl:NamedIndividual>
+    </sql:indicatesKnowledgeGap>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_COUNT_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Count students assigned to course 1.</rdfs:label>
+    <sql:questionText>Count students assigned to course 1.</sql:questionText>
+    <sql:expectedQuery>SELECT COUNT(*) FROM students WHERE course_id = 1;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#COUNT">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#AggregationConcept"/>
+        <rdfs:label>COUNT</rdfs:label>
+        <sql:conceptName>COUNT</sql:conceptName>
+        <sql:description>COUNT(*) counts rows; COUNT(column) counts non-null values.</sql:description>
+        <sql:syntaxExample>SELECT COUNT(*) FROM students;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Intermediate"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_COUNT"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_COUNT"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_COUNT_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_COUNT_2"/>
+      </owl:NamedIndividual>
+    </sql:assessesConcept>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_COUNT_2_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_COUNT_2_1</rdfs:label>
+        <sql:hintText>Think about the COUNT concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_COUNT_2_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_COUNT_2_2</rdfs:label>
+        <sql:hintText>Use COUNT(*) with a filter when needed.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_COUNT_2_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_COUNT_2_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT COUNT(*) FROM students WHERE course_id = 1;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_BETWEEN">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_BETWEEN</rdfs:label>
+    <sql:resourceText>BETWEEN includes both endpoints of a range. Example: SELECT * FROM students WHERE age BETWEEN 19 AND 22;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_MAX_1_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_MAX_1_1</rdfs:label>
+    <sql:hintText>Think about the MAX concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#ORDER_BY">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SortingConcept"/>
+    <rdfs:label>ORDER BY</rdfs:label>
+    <sql:conceptName>ORDER BY</sql:conceptName>
+    <sql:description>ORDER BY sorts returned rows.</sql:description>
+    <sql:syntaxExample>SELECT * FROM students ORDER BY age ASC, id ASC;</sql:syntaxExample>
+    <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:difficultyScore>
+    <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sql:estimatedMinutes>
+    <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Beginner"/>
+    <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+    <sql:hasResource>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_ORDER_BY">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+        <rdfs:label>Resource_ORDER_BY</rdfs:label>
+        <sql:resourceText>ORDER BY sorts returned rows. Example: SELECT * FROM students ORDER BY age ASC, id ASC;</sql:resourceText>
+      </owl:NamedIndividual>
+    </sql:hasResource>
+    <sql:hasMisconception>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_ORDER_BY">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+        <rdfs:label>Incorrect sorting direction</rdfs:label>
+        <sql:feedbackText>Specify ASC or DESC for each sorting column.</sql:feedbackText>
+        <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#ORDER_BY"/>
+      </owl:NamedIndividual>
+    </sql:hasMisconception>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_ORDER_BY_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Sort students by age ascending, then ID ascending.</rdfs:label>
+        <sql:questionText>Sort students by age ascending, then ID ascending.</sql:questionText>
+        <sql:expectedQuery>SELECT * FROM students ORDER BY age ASC, id ASC;</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#ORDER_BY"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_ORDER_BY_1_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_ORDER_BY_1_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_ORDER_BY_1_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_ORDER_BY_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Sort students by age descending then ID ascending.</rdfs:label>
+        <sql:questionText>Sort students by age descending then ID ascending.</sql:questionText>
+        <sql:expectedQuery>SELECT * FROM students ORDER BY age DESC, id ASC;</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#ORDER_BY"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_ORDER_BY_2_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_ORDER_BY_2_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_ORDER_BY_2_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_FROM_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Return all students.</rdfs:label>
+    <sql:questionText>Return all students.</sql:questionText>
+    <sql:expectedQuery>SELECT * FROM students;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#FROM"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_FROM_1_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_FROM_1_1</rdfs:label>
+        <sql:hintText>Think about the FROM concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_FROM_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_FROM_1_2</rdfs:label>
+        <sql:hintText>Identify the table containing the requested records.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_FROM_1_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_FROM_1_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT * FROM students;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#HAVING">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#GroupingConcept"/>
+    <rdfs:label>HAVING</rdfs:label>
+    <sql:conceptName>HAVING</sql:conceptName>
+    <sql:description>HAVING filters groups after aggregation.</sql:description>
+    <sql:syntaxExample>SELECT course_id, COUNT(*) FROM students GROUP BY course_id HAVING COUNT(*) &gt; 1;</sql:syntaxExample>
+    <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:difficultyScore>
+    <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</sql:estimatedMinutes>
+    <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Intermediate"/>
+    <sql:hasDirectPrerequisite>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#GROUP_BY">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#GroupingConcept"/>
+        <rdfs:label>GROUP BY</rdfs:label>
+        <sql:conceptName>GROUP BY</sql:conceptName>
+        <sql:description>GROUP BY forms groups for aggregate calculations.</sql:description>
+        <sql:syntaxExample>SELECT course_id, COUNT(*) FROM students GROUP BY course_id;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Intermediate"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#COUNT"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_GROUP_BY"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_GROUP_BY"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_GROUP_BY_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_GROUP_BY_2"/>
+      </owl:NamedIndividual>
+    </sql:hasDirectPrerequisite>
+    <sql:hasResource>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_HAVING">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+        <rdfs:label>Resource_HAVING</rdfs:label>
+        <sql:resourceText>HAVING filters groups after aggregation. Example: SELECT course_id, COUNT(*) FROM students GROUP BY course_id HAVING COUNT(*) &gt; 1;</sql:resourceText>
+      </owl:NamedIndividual>
+    </sql:hasResource>
+    <sql:hasMisconception>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_HAVING">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+        <rdfs:label>Using WHERE for aggregate conditions</rdfs:label>
+        <sql:feedbackText>Place the aggregate condition in HAVING after GROUP BY.</sql:feedbackText>
+        <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#HAVING"/>
+      </owl:NamedIndividual>
+    </sql:hasMisconception>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_HAVING_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Return course IDs and counts for groups containing more than one student.</rdfs:label>
+        <sql:questionText>Return course IDs and counts for groups containing more than one student.</sql:questionText>
+        <sql:expectedQuery>SELECT course_id, COUNT(*) FROM students GROUP BY course_id HAVING COUNT(*) &gt; 1;</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#HAVING"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_HAVING_1_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_HAVING_1_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_HAVING_1_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_HAVING_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Return course IDs and counts for groups with at least three students.</rdfs:label>
+        <sql:questionText>Return course IDs and counts for groups with at least three students.</sql:questionText>
+        <sql:expectedQuery>SELECT course_id, COUNT(*) FROM students GROUP BY course_id HAVING COUNT(*) &gt;= 3;</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#HAVING"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_HAVING_2_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_HAVING_2_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_HAVING_2_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_COUNT">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_COUNT</rdfs:label>
+    <sql:resourceText>COUNT(*) counts rows; COUNT(column) counts non-null values. Example: SELECT COUNT(*) FROM students;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_AND_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Return students older than 20 in course 1.</rdfs:label>
+    <sql:questionText>Return students older than 20 in course 1.</sql:questionText>
+    <sql:expectedQuery>SELECT * FROM students WHERE age &gt; 20 AND course_id = 1;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#AND">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#FilteringConcept"/>
+        <rdfs:label>AND</rdfs:label>
+        <sql:conceptName>AND</sql:conceptName>
+        <sql:description>AND requires both conditions to be true.</sql:description>
+        <sql:syntaxExample>SELECT * FROM students WHERE age &gt; 20 AND course_id = 1;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Beginner"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#WHERE"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_AND"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_AND"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_AND_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_AND_2"/>
+      </owl:NamedIndividual>
+    </sql:assessesConcept>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_AND_1_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_AND_1_1</rdfs:label>
+        <sql:hintText>Think about the AND concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_AND_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_AND_1_2</rdfs:label>
+        <sql:hintText>Connect the two conditions with AND.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_AND_1_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_AND_1_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT * FROM students WHERE age &gt; 20 AND course_id = 1;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#LIMIT">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SortingConcept"/>
+    <rdfs:label>LIMIT</rdfs:label>
+    <sql:conceptName>LIMIT</sql:conceptName>
+    <sql:description>LIMIT restricts the number of returned rows in SQLite.</sql:description>
+    <sql:syntaxExample>SELECT * FROM students ORDER BY id LIMIT 3;</sql:syntaxExample>
+    <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:difficultyScore>
+    <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sql:estimatedMinutes>
+    <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Beginner"/>
+    <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#ORDER_BY"/>
+    <sql:hasResource>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_LIMIT">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+        <rdfs:label>Resource_LIMIT</rdfs:label>
+        <sql:resourceText>LIMIT restricts the number of returned rows in SQLite. Example: SELECT * FROM students ORDER BY id LIMIT 3;</sql:resourceText>
+      </owl:NamedIndividual>
+    </sql:hasResource>
+    <sql:hasMisconception>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_LIMIT">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+        <rdfs:label>Missing deterministic ordering or limit</rdfs:label>
+        <sql:feedbackText>Sort first, then apply LIMIT.</sql:feedbackText>
+        <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#LIMIT"/>
+      </owl:NamedIndividual>
+    </sql:hasMisconception>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_LIMIT_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Return the first three students ordered by ID.</rdfs:label>
+        <sql:questionText>Return the first three students ordered by ID.</sql:questionText>
+        <sql:expectedQuery>SELECT * FROM students ORDER BY id LIMIT 3;</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#LIMIT"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LIMIT_1_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LIMIT_1_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LIMIT_1_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_LIMIT_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Return the two oldest students, breaking ties by ID ascending.</rdfs:label>
+        <sql:questionText>Return the two oldest students, breaking ties by ID ascending.</sql:questionText>
+        <sql:expectedQuery>SELECT * FROM students ORDER BY age DESC, id ASC LIMIT 2;</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#LIMIT"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LIMIT_2_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LIMIT_2_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LIMIT_2_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_IN_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Find students enrolled in courses 1 or 3 using IN.</rdfs:label>
+    <sql:questionText>Find students enrolled in courses 1 or 3 using IN.</sql:questionText>
+    <sql:expectedQuery>SELECT * FROM students WHERE course_id IN (1, 3);</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#IN">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#FilteringConcept"/>
+        <rdfs:label>IN</rdfs:label>
+        <sql:conceptName>IN</sql:conceptName>
+        <sql:description>IN checks membership in a set of values.</sql:description>
+        <sql:syntaxExample>SELECT * FROM students WHERE age IN (19, 21);</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Beginner"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#WHERE"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_IN"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_IN"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_IN_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_IN_2"/>
+      </owl:NamedIndividual>
+    </sql:assessesConcept>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_IN_2_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_IN_2_1</rdfs:label>
+        <sql:hintText>Think about the IN concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_IN_2_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_IN_2_2</rdfs:label>
+        <sql:hintText>Put the permitted values inside parentheses after IN.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_IN_2_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_IN_2_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT * FROM students WHERE course_id IN (1, 3);</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_MAX_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_MAX_2_1</rdfs:label>
+    <sql:hintText>Think about the MAX concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#AdvancedConcept">
+    <rdfs:label>AdvancedConcept</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_SUM">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Using COUNT instead of SUM</rdfs:label>
+    <sql:feedbackText>Use SUM on the numeric column.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#SUM">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#AggregationConcept"/>
+        <rdfs:label>SUM</rdfs:label>
+        <sql:conceptName>SUM</sql:conceptName>
+        <sql:description>SUM adds non-null numeric values.</sql:description>
+        <sql:syntaxExample>SELECT SUM(age) FROM students;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Intermediate"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_SUM"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_SUM"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_SUM_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_SUM_2"/>
+      </owl:NamedIndividual>
+    </sql:indicatesKnowledgeGap>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_SUBQUERY_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Find names of students older than the average age.</rdfs:label>
+    <sql:questionText>Find names of students older than the average age.</sql:questionText>
+    <sql:expectedQuery>SELECT name FROM students WHERE age &gt; (SELECT AVG(age) FROM students);</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#SUBQUERY"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SUBQUERY_1_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SUBQUERY_1_1</rdfs:label>
+        <sql:hintText>Think about the SUBQUERY concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SUBQUERY_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SUBQUERY_1_2</rdfs:label>
+        <sql:hintText>The inner aggregate query returns one value for comparison.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SUBQUERY_1_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SUBQUERY_1_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT name FROM students WHERE age &gt; (SELECT AVG(age) FROM students);</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_MAX">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Confusing maximum and minimum</rdfs:label>
+    <sql:feedbackText>Use MAX for the largest value.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#MAX">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#AggregationConcept"/>
+        <rdfs:label>MAX</rdfs:label>
+        <sql:conceptName>MAX</sql:conceptName>
+        <sql:description>MAX returns the largest non-null value.</sql:description>
+        <sql:syntaxExample>SELECT MAX(age) FROM students;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Intermediate"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_MAX"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_MAX"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_MAX_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_MAX_2"/>
+      </owl:NamedIndividual>
+    </sql:indicatesKnowledgeGap>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SUM_1_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_SUM_1_1</rdfs:label>
+    <sql:hintText>Think about the SUM concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#Exercise">
+    <rdfs:label>Exercise</rdfs:label>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_WHERE_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_WHERE_2_2</rdfs:label>
+    <sql:hintText>Add WHERE followed by the required comparison.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_SELECT_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Return only the student IDs and ages.</rdfs:label>
+    <sql:questionText>Return only the student IDs and ages.</sql:questionText>
+    <sql:expectedQuery>SELECT id, age FROM students;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SELECT_2_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SELECT_2_1</rdfs:label>
+        <sql:hintText>Think about the SELECT concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SELECT_2_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SELECT_2_2</rdfs:label>
+        <sql:hintText>List only the requested columns after SELECT.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SELECT_2_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SELECT_2_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT id, age FROM students;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_DISTINCT_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>List unique course IDs from students.</rdfs:label>
+    <sql:questionText>List unique course IDs from students.</sql:questionText>
+    <sql:expectedQuery>SELECT DISTINCT course_id FROM students;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#DISTINCT"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_DISTINCT_2_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_DISTINCT_2_1</rdfs:label>
+        <sql:hintText>Think about the DISTINCT concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_DISTINCT_2_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_DISTINCT_2_2</rdfs:label>
+        <sql:hintText>Place DISTINCT immediately after SELECT.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_DISTINCT_2_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_DISTINCT_2_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT DISTINCT course_id FROM students;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_CTE">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Incorrect WITH syntax</rdfs:label>
+    <sql:feedbackText>Define the named query in parentheses, then select from it.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#CTE"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_MAX">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_MAX</rdfs:label>
+    <sql:resourceText>MAX returns the largest non-null value. Example: SELECT MAX(age) FROM students;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_AVG_1_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_AVG_1_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT AVG(age) FROM students;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_UNION_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Combine student and course names without duplicates.</rdfs:label>
+    <sql:questionText>Combine student and course names without duplicates.</sql:questionText>
+    <sql:expectedQuery>SELECT name FROM students UNION SELECT name FROM courses;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#UNION"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_UNION_1_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_UNION_1_1</rdfs:label>
+        <sql:hintText>Think about the UNION concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_UNION_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_UNION_1_2</rdfs:label>
+        <sql:hintText>Both SELECT statements must return the same number of columns.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_UNION_1_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_UNION_1_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT name FROM students UNION SELECT name FROM courses;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SUM_2_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_SUM_2_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT SUM(age) FROM students WHERE course_id = 1;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_GROUP_BY_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Return each course ID and its student count.</rdfs:label>
+    <sql:questionText>Return each course ID and its student count.</sql:questionText>
+    <sql:expectedQuery>SELECT course_id, COUNT(*) FROM students GROUP BY course_id;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#GROUP_BY"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_GROUP_BY_1_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_GROUP_BY_1_1</rdfs:label>
+        <sql:hintText>Think about the GROUP BY concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_GROUP_BY_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_GROUP_BY_1_2</rdfs:label>
+        <sql:hintText>Group by course_id before calculating the aggregate.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_GROUP_BY_1_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_GROUP_BY_1_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT course_id, COUNT(*) FROM students GROUP BY course_id;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#SQLMisconception">
+    <rdfs:label>SQLMisconception</rdfs:label>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SUM_1_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_SUM_1_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT SUM(age) FROM students;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_SUBQUERY_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Find names of students whose age equals the maximum age.</rdfs:label>
+    <sql:questionText>Find names of students whose age equals the maximum age.</sql:questionText>
+    <sql:expectedQuery>SELECT name FROM students WHERE age = (SELECT MAX(age) FROM students);</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#SUBQUERY"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SUBQUERY_2_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SUBQUERY_2_1</rdfs:label>
+        <sql:hintText>Think about the SUBQUERY concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SUBQUERY_2_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SUBQUERY_2_2</rdfs:label>
+        <sql:hintText>The inner aggregate query returns one value for comparison.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SUBQUERY_2_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SUBQUERY_2_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT name FROM students WHERE age = (SELECT MAX(age) FROM students);</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_UNION_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_UNION_2_2</rdfs:label>
+    <sql:hintText>Both SELECT statements must return the same number of columns.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_SUM_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Calculate total student age.</rdfs:label>
+    <sql:questionText>Calculate total student age.</sql:questionText>
+    <sql:expectedQuery>SELECT SUM(age) FROM students;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#SUM"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_SUM_1_1"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SUM_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SUM_1_2</rdfs:label>
+        <sql:hintText>Use SUM on the numeric column.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_SUM_1_3"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_UNION_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Combine student IDs and course IDs without duplicates.</rdfs:label>
+    <sql:questionText>Combine student IDs and course IDs without duplicates.</sql:questionText>
+    <sql:expectedQuery>SELECT id FROM students UNION SELECT id FROM courses;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#UNION"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_UNION_2_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_UNION_2_1</rdfs:label>
+        <sql:hintText>Think about the UNION concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_UNION_2_2"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_UNION_2_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_UNION_2_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT id FROM students UNION SELECT id FROM courses;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_HAVING_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_HAVING_2_1</rdfs:label>
+    <sql:hintText>Think about the HAVING concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_WHERE">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_WHERE</rdfs:label>
+    <sql:resourceText>WHERE filters rows using a condition. Example: SELECT * FROM students WHERE age &gt; 20;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_WHERE">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Missing or incorrect filtering condition</rdfs:label>
+    <sql:feedbackText>Add WHERE followed by the required comparison.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#WHERE"/>
+    <sql:errorPattern>syntax error</sql:errorPattern>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_COUNT">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Counting the wrong records</rdfs:label>
+    <sql:feedbackText>Use COUNT(*) with a filter when needed.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#COUNT"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_CTE_1_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_CTE_1_1</rdfs:label>
+    <sql:hintText>Think about the CTE concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#INNER_JOIN">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#JoinConcept"/>
+    <rdfs:label>INNER JOIN</rdfs:label>
+    <sql:conceptName>INNER JOIN</sql:conceptName>
+    <sql:description>INNER JOIN returns matching rows from both tables.</sql:description>
+    <sql:syntaxExample>SELECT s.name, c.name FROM students s INNER JOIN courses c ON s.course_id = c.id;</sql:syntaxExample>
+    <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:difficultyScore>
+    <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</sql:estimatedMinutes>
+    <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Intermediate"/>
+    <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+    <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#WHERE"/>
+    <sql:hasResource>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_INNER_JOIN">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+        <rdfs:label>Resource_INNER_JOIN</rdfs:label>
+        <sql:resourceText>INNER JOIN returns matching rows from both tables. Example: SELECT s.name, c.name FROM students s INNER JOIN courses c ON s.course_id = c.id;</sql:resourceText>
+      </owl:NamedIndividual>
+    </sql:hasResource>
+    <sql:hasMisconception>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_INNER_JOIN">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+        <rdfs:label>Missing or incorrect join condition</rdfs:label>
+        <sql:feedbackText>Match students.course_id with courses.id.</sql:feedbackText>
+        <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#INNER_JOIN"/>
+      </owl:NamedIndividual>
+    </sql:hasMisconception>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_INNER_JOIN_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Return student names and matching course names.</rdfs:label>
+        <sql:questionText>Return student names and matching course names.</sql:questionText>
+        <sql:expectedQuery>SELECT s.name, c.name FROM students s INNER JOIN courses c ON s.course_id = c.id;</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#INNER_JOIN"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_INNER_JOIN_1_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_INNER_JOIN_1_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_INNER_JOIN_1_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_INNER_JOIN_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Return student IDs and course names for matching courses.</rdfs:label>
+        <sql:questionText>Return student IDs and course names for matching courses.</sql:questionText>
+        <sql:expectedQuery>SELECT s.id, c.name FROM students s INNER JOIN courses c ON s.course_id = c.id;</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#INNER_JOIN"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_INNER_JOIN_2_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_INNER_JOIN_2_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_INNER_JOIN_2_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_SELECT_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Return student names only.</rdfs:label>
+    <sql:questionText>Return student names only.</sql:questionText>
+    <sql:expectedQuery>SELECT name FROM students;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SELECT_1_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SELECT_1_1</rdfs:label>
+        <sql:hintText>Think about the SELECT concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SELECT_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SELECT_1_2</rdfs:label>
+        <sql:hintText>List only the requested columns after SELECT.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SELECT_1_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_SELECT_1_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT name FROM students;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LEFT_JOIN_1_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LEFT_JOIN_1_1</rdfs:label>
+    <sql:hintText>Think about the LEFT JOIN concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_AND_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_AND_2_1</rdfs:label>
+    <sql:hintText>Think about the AND concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_AND">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Combining conditions incorrectly</rdfs:label>
+    <sql:feedbackText>Connect the two conditions with AND.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#AND"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_MIN_1_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_MIN_1_2</rdfs:label>
+    <sql:hintText>Use MIN for the smallest value.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#OR">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#FilteringConcept"/>
+    <rdfs:label>OR</rdfs:label>
+    <sql:conceptName>OR</sql:conceptName>
+    <sql:description>OR accepts rows where either condition is true.</sql:description>
+    <sql:syntaxExample>SELECT * FROM students WHERE age = 19 OR age = 21;</sql:syntaxExample>
+    <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:difficultyScore>
+    <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sql:estimatedMinutes>
+    <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Beginner"/>
+    <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#WHERE"/>
+    <sql:hasResource>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_OR">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+        <rdfs:label>Resource_OR</rdfs:label>
+        <sql:resourceText>OR accepts rows where either condition is true. Example: SELECT * FROM students WHERE age = 19 OR age = 21;</sql:resourceText>
+      </owl:NamedIndividual>
+    </sql:hasResource>
+    <sql:hasMisconception>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_OR">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+        <rdfs:label>Using AND instead of OR</rdfs:label>
+        <sql:feedbackText>Use OR when either condition is sufficient.</sql:feedbackText>
+        <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#OR"/>
+      </owl:NamedIndividual>
+    </sql:hasMisconception>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_OR_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Return students aged 19 or 21.</rdfs:label>
+        <sql:questionText>Return students aged 19 or 21.</sql:questionText>
+        <sql:expectedQuery>SELECT * FROM students WHERE age = 19 OR age = 21;</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#OR"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_OR_1_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_OR_1_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_OR_1_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+    <sql:hasExercise>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_OR_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+        <rdfs:label>Find students in course 1 or course 2.</rdfs:label>
+        <sql:questionText>Find students in course 1 or course 2.</sql:questionText>
+        <sql:expectedQuery>SELECT * FROM students WHERE course_id = 1 OR course_id = 2;</sql:expectedQuery>
+        <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+        <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#OR"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_OR_2_1"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_OR_2_2"/>
+        <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_OR_2_3"/>
+      </owl:NamedIndividual>
+    </sql:hasExercise>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_GROUP_BY_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_GROUP_BY_2_1</rdfs:label>
+    <sql:hintText>Think about the GROUP BY concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_AVG_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_AVG_2_1</rdfs:label>
+    <sql:hintText>Think about the AVG concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_AVG_2_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_AVG_2_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT AVG(age) FROM students WHERE course_id = 2;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_OR_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_OR_2_1</rdfs:label>
+    <sql:hintText>Think about the OR concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_WHERE_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Find students aged exactly 20.</rdfs:label>
+    <sql:questionText>Find students aged exactly 20.</sql:questionText>
+    <sql:expectedQuery>SELECT * FROM students WHERE age = 20;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#WHERE"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_WHERE_2_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_WHERE_2_1</rdfs:label>
+        <sql:hintText>Think about the WHERE concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_WHERE_2_2"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_WHERE_2_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_WHERE_2_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT * FROM students WHERE age = 20;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_ORDER_BY_1_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_ORDER_BY_1_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT * FROM students ORDER BY age ASC, id ASC;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_BETWEEN_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_BETWEEN_2_2</rdfs:label>
+    <sql:hintText>BETWEEN uses a lower and upper bound separated by AND.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SUM_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_SUM_2_1</rdfs:label>
+    <sql:hintText>Think about the SUM concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_BETWEEN_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Find students aged 19 through 22 inclusive.</rdfs:label>
+    <sql:questionText>Find students aged 19 through 22 inclusive.</sql:questionText>
+    <sql:expectedQuery>SELECT * FROM students WHERE age BETWEEN 19 AND 22;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#BETWEEN">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#FilteringConcept"/>
+        <rdfs:label>BETWEEN</rdfs:label>
+        <sql:conceptName>BETWEEN</sql:conceptName>
+        <sql:description>BETWEEN includes both endpoints of a range.</sql:description>
+        <sql:syntaxExample>SELECT * FROM students WHERE age BETWEEN 19 AND 22;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Beginner"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#WHERE"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_BETWEEN"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_BETWEEN"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_BETWEEN_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_BETWEEN_2"/>
+      </owl:NamedIndividual>
+    </sql:assessesConcept>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_BETWEEN_1_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_BETWEEN_1_1</rdfs:label>
+        <sql:hintText>Think about the BETWEEN concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_BETWEEN_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_BETWEEN_1_2</rdfs:label>
+        <sql:hintText>BETWEEN uses a lower and upper bound separated by AND.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_BETWEEN_1_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_BETWEEN_1_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT * FROM students WHERE age BETWEEN 19 AND 22;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_FROM_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_FROM_2_2</rdfs:label>
+    <sql:hintText>Identify the table containing the requested records.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Advanced">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningLevel"/>
+    <rdfs:label>Advanced</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_GROUP_BY_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Return each course ID and average student age.</rdfs:label>
+    <sql:questionText>Return each course ID and average student age.</sql:questionText>
+    <sql:expectedQuery>SELECT course_id, AVG(age) FROM students GROUP BY course_id;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#GROUP_BY"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_GROUP_BY_2_1"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_GROUP_BY_2_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_GROUP_BY_2_2</rdfs:label>
+        <sql:hintText>Group by course_id before calculating the aggregate.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_GROUP_BY_2_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_GROUP_BY_2_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT course_id, AVG(age) FROM students GROUP BY course_id;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_AVG_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Calculate average age for course 2.</rdfs:label>
+    <sql:questionText>Calculate average age for course 2.</sql:questionText>
+    <sql:expectedQuery>SELECT AVG(age) FROM students WHERE course_id = 2;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#AVG">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#AggregationConcept"/>
+        <rdfs:label>AVG</rdfs:label>
+        <sql:conceptName>AVG</sql:conceptName>
+        <sql:description>AVG calculates the mean of non-null numeric values.</sql:description>
+        <sql:syntaxExample>SELECT AVG(age) FROM students;</sql:syntaxExample>
+        <sql:difficultyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:difficultyScore>
+        <sql:estimatedMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</sql:estimatedMinutes>
+        <sql:hasDifficulty rdf:resource="https://example.org/ontologies/sql-tutor#Intermediate"/>
+        <sql:hasDirectPrerequisite rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+        <sql:hasResource rdf:resource="https://example.org/ontologies/sql-tutor#Resource_AVG"/>
+        <sql:hasMisconception rdf:resource="https://example.org/ontologies/sql-tutor#Misconception_AVG"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_AVG_1"/>
+        <sql:hasExercise rdf:resource="https://example.org/ontologies/sql-tutor#Exercise_AVG_2"/>
+      </owl:NamedIndividual>
+    </sql:assessesConcept>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_AVG_2_1"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_AVG_2_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_AVG_2_2</rdfs:label>
+        <sql:hintText>Use AVG with the age column.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_AVG_2_3"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_LEFT_JOIN_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Return all student names and matching course names, including unassigned students.</rdfs:label>
+    <sql:questionText>Return all student names and matching course names, including unassigned students.</sql:questionText>
+    <sql:expectedQuery>SELECT s.name, c.name FROM students s LEFT JOIN courses c ON s.course_id = c.id;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#LEFT_JOIN"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LEFT_JOIN_1_1"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LEFT_JOIN_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_LEFT_JOIN_1_2</rdfs:label>
+        <sql:hintText>Put the table whose rows must be preserved on the left.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LEFT_JOIN_1_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_LEFT_JOIN_1_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT s.name, c.name FROM students s LEFT JOIN courses c ON s.course_id = c.id;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_COUNT_1_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_COUNT_1_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT COUNT(*) FROM students;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#LearningResource">
+    <rdfs:label>LearningResource</rdfs:label>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_SUM_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_SUM_2_2</rdfs:label>
+    <sql:hintText>Use SUM on the numeric column.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_COUNT_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Count all students.</rdfs:label>
+    <sql:questionText>Count all students.</sql:questionText>
+    <sql:expectedQuery>SELECT COUNT(*) FROM students;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#COUNT"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_COUNT_1_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_COUNT_1_1</rdfs:label>
+        <sql:hintText>Think about the COUNT concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_COUNT_1_2"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_COUNT_1_3"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_MAX_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Find the oldest age in course 2.</rdfs:label>
+    <sql:questionText>Find the oldest age in course 2.</sql:questionText>
+    <sql:expectedQuery>SELECT MAX(age) FROM students WHERE course_id = 2;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#MAX"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_MAX_2_1"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_MAX_2_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_MAX_2_2</rdfs:label>
+        <sql:hintText>Use MAX for the largest value.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_MAX_2_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_MAX_2_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT MAX(age) FROM students WHERE course_id = 2;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_MIN_1_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_MIN_1_1</rdfs:label>
+    <sql:hintText>Think about the MIN concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LEFT_JOIN_2_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LEFT_JOIN_2_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT c.name, s.name FROM courses c LEFT JOIN students s ON c.id = s.course_id;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_BETWEEN_2_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_BETWEEN_2_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT * FROM students WHERE age BETWEEN 20 AND 24;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_ORDER_BY_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_ORDER_BY_2_1</rdfs:label>
+    <sql:hintText>Think about the ORDER BY concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_ORDER_BY_1_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_ORDER_BY_1_1</rdfs:label>
+    <sql:hintText>Think about the ORDER BY concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_AVG_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Calculate average student age.</rdfs:label>
+    <sql:questionText>Calculate average student age.</sql:questionText>
+    <sql:expectedQuery>SELECT AVG(age) FROM students;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#AVG"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_AVG_1_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_AVG_1_1</rdfs:label>
+        <sql:hintText>Think about the AVG concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_AVG_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_AVG_1_2</rdfs:label>
+        <sql:hintText>Use AVG with the age column.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_AVG_1_3"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_FROM_2_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_FROM_2_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT * FROM courses;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_SUM_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Calculate the total age of students in course 1.</rdfs:label>
+    <sql:questionText>Calculate the total age of students in course 1.</sql:questionText>
+    <sql:expectedQuery>SELECT SUM(age) FROM students WHERE course_id = 1;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#SUM"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_SUM_2_1"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_SUM_2_2"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_SUM_2_3"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_GROUP_BY">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Missing grouping column</rdfs:label>
+    <sql:feedbackText>Group by course_id before calculating the aggregate.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#GROUP_BY"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_FROM">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Missing or incorrect source table</rdfs:label>
+    <sql:feedbackText>Identify the table containing the requested records.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#FROM"/>
+    <sql:errorPattern>no such table</sql:errorPattern>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_AND_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Find students aged at least 20 in course 2.</rdfs:label>
+    <sql:questionText>Find students aged at least 20 in course 2.</sql:questionText>
+    <sql:expectedQuery>SELECT * FROM students WHERE age &gt;= 20 AND course_id = 2;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#AND"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_AND_2_1"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_AND_2_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_AND_2_2</rdfs:label>
+        <sql:hintText>Connect the two conditions with AND.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_AND_2_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_AND_2_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT * FROM students WHERE age &gt;= 20 AND course_id = 2;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_OR_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_OR_2_2</rdfs:label>
+    <sql:hintText>Use OR when either condition is sufficient.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_OR_2_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_OR_2_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT * FROM students WHERE course_id = 1 OR course_id = 2;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_HAVING_2_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_HAVING_2_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT course_id, COUNT(*) FROM students GROUP BY course_id HAVING COUNT(*) &gt;= 3;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_SELECT">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Selecting incorrect columns</rdfs:label>
+    <sql:feedbackText>List only the requested columns after SELECT.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#SELECT"/>
+    <sql:errorPattern>no such column</sql:errorPattern>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_IN">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Incorrect membership syntax</rdfs:label>
+    <sql:feedbackText>Put the permitted values inside parentheses after IN.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#IN"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#BasicConcept">
+    <rdfs:label>BasicConcept</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_FROM_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Retrieve every course.</rdfs:label>
+    <sql:questionText>Retrieve every course.</sql:questionText>
+    <sql:expectedQuery>SELECT * FROM courses;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#FROM"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_FROM_2_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_FROM_2_1</rdfs:label>
+        <sql:hintText>Think about the FROM concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_FROM_2_2"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_FROM_2_3"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LIMIT_1_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LIMIT_1_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT * FROM students ORDER BY id LIMIT 3;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_WHERE_1_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_WHERE_1_1</rdfs:label>
+    <sql:hintText>Think about the WHERE concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LEFT_JOIN_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LEFT_JOIN_2_2</rdfs:label>
+    <sql:hintText>Put the table whose rows must be preserved on the left.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#Learner">
+    <rdfs:label>Learner</rdfs:label>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_BETWEEN_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Find students aged 20 through 24 inclusive.</rdfs:label>
+    <sql:questionText>Find students aged 20 through 24 inclusive.</sql:questionText>
+    <sql:expectedQuery>SELECT * FROM students WHERE age BETWEEN 20 AND 24;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#BETWEEN"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_BETWEEN_2_1"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_BETWEEN_2_2"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_BETWEEN_2_3"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_INNER_JOIN_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_INNER_JOIN_2_2</rdfs:label>
+    <sql:hintText>Match students.course_id with courses.id.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_IN_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Find students aged 19 or 21 using IN.</rdfs:label>
+    <sql:questionText>Find students aged 19 or 21 using IN.</sql:questionText>
+    <sql:expectedQuery>SELECT * FROM students WHERE age IN (19, 21);</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#IN"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_IN_1_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_IN_1_1</rdfs:label>
+        <sql:hintText>Think about the IN concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_IN_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_IN_1_2</rdfs:label>
+        <sql:hintText>Put the permitted values inside parentheses after IN.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_IN_1_3"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_MIN_2_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_MIN_2_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT MIN(age) FROM students WHERE course_id = 1;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_WHERE_1_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_WHERE_1_2</rdfs:label>
+    <sql:hintText>Add WHERE followed by the required comparison.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_OR_1_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_OR_1_2</rdfs:label>
+    <sql:hintText>Use OR when either condition is sufficient.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_OR_1_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_OR_1_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT * FROM students WHERE age = 19 OR age = 21;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_CTE_1_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_CTE_1_2</rdfs:label>
+    <sql:hintText>Define the named query in parentheses, then select from it.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_WHERE_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Return students older than 20.</rdfs:label>
+    <sql:questionText>Return students older than 20.</sql:questionText>
+    <sql:expectedQuery>SELECT * FROM students WHERE age &gt; 20;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#WHERE"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_WHERE_1_1"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_WHERE_1_2"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_WHERE_1_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_WHERE_1_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT * FROM students WHERE age &gt; 20;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_ORDER_BY_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_ORDER_BY_2_2</rdfs:label>
+    <sql:hintText>Specify ASC or DESC for each sorting column.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#JoinConcept">
+    <rdfs:label>JoinConcept</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LIKE_1_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LIKE_1_2</rdfs:label>
+    <sql:hintText>Use % on the side where arbitrary characters are allowed.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://example.org/ontologies/sql-tutor#isPrerequisiteOf">
+    <rdfs:domain rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:range rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+    <rdfs:label>isPrerequisiteOf</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_FROM">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_FROM</rdfs:label>
+    <sql:resourceText>FROM identifies the source table. Example: SELECT * FROM students;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LIMIT_1_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LIMIT_1_1</rdfs:label>
+    <sql:hintText>Think about the LIMIT concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_LEFT_JOIN_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Return all course names and matching student names, including empty courses.</rdfs:label>
+    <sql:questionText>Return all course names and matching student names, including empty courses.</sql:questionText>
+    <sql:expectedQuery>SELECT c.name, s.name FROM courses c LEFT JOIN students s ON c.id = s.course_id;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#LEFT_JOIN"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LEFT_JOIN_2_1">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_LEFT_JOIN_2_1</rdfs:label>
+        <sql:hintText>Think about the LEFT JOIN concept.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LEFT_JOIN_2_2"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_LEFT_JOIN_2_3"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LIKE_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LIKE_2_2</rdfs:label>
+    <sql:hintText>Use % on the side where arbitrary characters are allowed.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_MIN_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_MIN_2_2</rdfs:label>
+    <sql:hintText>Use MIN for the smallest value.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_UNION">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_UNION</rdfs:label>
+    <sql:resourceText>UNION combines compatible result sets and removes duplicates. Example: SELECT name FROM students UNION SELECT name FROM courses;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_ORDER_BY_2_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_ORDER_BY_2_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT * FROM students ORDER BY age DESC, id ASC;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_MAX_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Find the oldest student age.</rdfs:label>
+    <sql:questionText>Find the oldest student age.</sql:questionText>
+    <sql:expectedQuery>SELECT MAX(age) FROM students;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#MAX"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_MAX_1_1"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_MAX_1_2">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_MAX_1_2</rdfs:label>
+        <sql:hintText>Use MAX for the largest value.</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_MAX_1_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_MAX_1_3</rdfs:label>
+        <sql:hintText>Reference solution: SELECT MAX(age) FROM students;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LIKE_1_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LIKE_1_1</rdfs:label>
+    <sql:hintText>Think about the LIKE concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_INNER_JOIN_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_INNER_JOIN_2_1</rdfs:label>
+    <sql:hintText>Think about the INNER JOIN concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_GROUP_BY">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_GROUP_BY</rdfs:label>
+    <sql:resourceText>GROUP BY forms groups for aggregate calculations. Example: SELECT course_id, COUNT(*) FROM students GROUP BY course_id;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LIKE_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LIKE_2_1</rdfs:label>
+    <sql:hintText>Think about the LIKE concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_OR_1_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_OR_1_1</rdfs:label>
+    <sql:hintText>Think about the OR concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LIMIT_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LIMIT_2_1</rdfs:label>
+    <sql:hintText>Think about the LIMIT concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Exercise_CTE_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Exercise"/>
+    <rdfs:label>Use a CTE to return names of students aged at least 21.</rdfs:label>
+    <sql:questionText>Use a CTE to return names of students aged at least 21.</sql:questionText>
+    <sql:expectedQuery>WITH adults AS (SELECT * FROM students WHERE age &gt;= 21) SELECT name FROM adults;</sql:expectedQuery>
+    <sql:requiresOrdering rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sql:requiresOrdering>
+    <sql:assessesConcept rdf:resource="https://example.org/ontologies/sql-tutor#CTE"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_CTE_1_1"/>
+    <sql:hasHint rdf:resource="https://example.org/ontologies/sql-tutor#Hint_CTE_1_2"/>
+    <sql:hasHint>
+      <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_CTE_1_3">
+        <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+        <rdfs:label>Hint_CTE_1_3</rdfs:label>
+        <sql:hintText>Reference solution: WITH adults AS (SELECT * FROM students WHERE age &gt;= 21) SELECT name FROM adults;</sql:hintText>
+        <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+      </owl:NamedIndividual>
+    </sql:hasHint>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_DISTINCT">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Duplicate values in results</rdfs:label>
+    <sql:feedbackText>Place DISTINCT immediately after SELECT.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#DISTINCT"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#SortingConcept">
+    <rdfs:label>SortingConcept</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_SUBQUERY">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_SUBQUERY</rdfs:label>
+    <sql:resourceText>A subquery is a query nested inside another query. Example: SELECT name FROM students WHERE age &gt; (SELECT AVG(age) FROM students);</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#Hint">
+    <rdfs:label>Hint</rdfs:label>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_MIN_1_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_MIN_1_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT MIN(age) FROM students;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_SELECT">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_SELECT</rdfs:label>
+    <sql:resourceText>SELECT chooses the columns returned by a query. Example: SELECT name FROM students;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#AggregationConcept">
+    <rdfs:label>AggregationConcept</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#FilteringConcept">
+    <rdfs:label>FilteringConcept</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_AVG">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Incorrect aggregate function</rdfs:label>
+    <sql:feedbackText>Use AVG with the age column.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#AVG"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LIMIT_2_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LIMIT_2_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT * FROM students ORDER BY age DESC, id ASC LIMIT 2;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_INNER_JOIN_1_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_INNER_JOIN_1_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT s.name, c.name FROM students s INNER JOIN courses c ON s.course_id = c.id;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_HAVING_1_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_HAVING_1_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT course_id, COUNT(*) FROM students GROUP BY course_id HAVING COUNT(*) &gt; 1;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#SQLConcept">
+    <rdfs:label>SQLConcept</rdfs:label>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_HAVING_1_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_HAVING_1_1</rdfs:label>
+    <sql:hintText>Think about the HAVING concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_ORDER_BY_1_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_ORDER_BY_1_2</rdfs:label>
+    <sql:hintText>Specify ASC or DESC for each sorting column.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_INNER_JOIN_1_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_INNER_JOIN_1_2</rdfs:label>
+    <sql:hintText>Match students.course_id with courses.id.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_INNER_JOIN_2_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_INNER_JOIN_2_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT s.id, c.name FROM students s INNER JOIN courses c ON s.course_id = c.id;</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Misconception_BETWEEN">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#SQLMisconception"/>
+    <rdfs:label>Incorrect range boundaries</rdfs:label>
+    <sql:feedbackText>BETWEEN uses a lower and upper bound separated by AND.</sql:feedbackText>
+    <sql:indicatesKnowledgeGap rdf:resource="https://example.org/ontologies/sql-tutor#BETWEEN"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_CTE">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_CTE</rdfs:label>
+    <sql:resourceText>A common table expression names a temporary query using WITH. Example: WITH adults AS (SELECT * FROM students WHERE age &gt;= 21) SELECT name FROM adults;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LIKE_1_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LIKE_1_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT * FROM students WHERE name LIKE 'A%';</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_SUM">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_SUM</rdfs:label>
+    <sql:resourceText>SUM adds non-null numeric values. Example: SELECT SUM(age) FROM students;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_HAVING_1_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_HAVING_1_2</rdfs:label>
+    <sql:hintText>Place the aggregate condition in HAVING after GROUP BY.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_INNER_JOIN_1_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_INNER_JOIN_1_1</rdfs:label>
+    <sql:hintText>Think about the INNER JOIN concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_HAVING_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_HAVING_2_2</rdfs:label>
+    <sql:hintText>Place the aggregate condition in HAVING after GROUP BY.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_LEFT_JOIN">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_LEFT_JOIN</rdfs:label>
+    <sql:resourceText>LEFT JOIN keeps every left-table row, even without a match. Example: SELECT s.name, c.name FROM students s LEFT JOIN courses c ON s.course_id = c.id;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LIMIT_2_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LIMIT_2_2</rdfs:label>
+    <sql:hintText>Sort first, then apply LIMIT.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_AND">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_AND</rdfs:label>
+    <sql:resourceText>AND requires both conditions to be true. Example: SELECT * FROM students WHERE age &gt; 20 AND course_id = 1;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_AVG">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_AVG</rdfs:label>
+    <sql:resourceText>AVG calculates the mean of non-null numeric values. Example: SELECT AVG(age) FROM students;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#GroupingConcept">
+    <rdfs:label>GroupingConcept</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/ontologies/sql-tutor#SQLConcept"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_IN">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_IN</rdfs:label>
+    <sql:resourceText>IN checks membership in a set of values. Example: SELECT * FROM students WHERE age IN (19, 21);</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/ontologies/sql-tutor#LearningLevel">
+    <rdfs:label>LearningLevel</rdfs:label>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Resource_DISTINCT">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#LearningResource"/>
+    <rdfs:label>Resource_DISTINCT</rdfs:label>
+    <sql:resourceText>DISTINCT removes duplicate result rows. Example: SELECT DISTINCT age FROM students;</sql:resourceText>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LIMIT_1_2">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LIMIT_1_2</rdfs:label>
+    <sql:hintText>Sort first, then apply LIMIT.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_LIKE_2_3">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_LIKE_2_3</rdfs:label>
+    <sql:hintText>Reference solution: SELECT * FROM students WHERE name LIKE '%a';</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sql:hintOrder>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontologies/sql-tutor#Hint_MIN_2_1">
+    <rdf:type rdf:resource="https://example.org/ontologies/sql-tutor#Hint"/>
+    <rdfs:label>Hint_MIN_2_1</rdfs:label>
+    <sql:hintText>Think about the MIN concept.</sql:hintText>
+    <sql:hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sql:hintOrder>
+  </owl:NamedIndividual>
+</rdf:RDF>

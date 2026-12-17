@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="card auth-wrap"><span class="eyebrow">{{ code }}</span><h1>Let’s get you back on track.</h1><p>{{ message }}</p><a class="button" href="{{ '/dashboard' if current_user.is_authenticated else '/' }}">Return to {{ 'dashboard' if current_user.is_authenticated else 'home' }} →</a></section>{% endblock %}
