@@ -74,25 +74,3 @@ docs/                        Reports, inventory, diagrams and methodology
 instance/                    Private generated databases and credentials
 setup.bat, run.bat            Windows setup and launch
 ```
-
-## Recommended academic demonstration
-
-1. Open Ontology Explorer as the demo administrator; show real counts and HermiT status.
-2. Run the SELECT competency query (21 results), then HAVING prerequisites.
-3. In Simulator, leave scores blank, then master FROM/SELECT/COUNT; compare the HAVING path.
-4. Sign into the beginner demo and inspect recommendation evidence and the knowledge map.
-5. Open WHERE, submit a query without filtering, request hints, then submit an equivalent correct query.
-6. Show updated mastery/recommendations and persistence after signing in again.
-7. Start a diagnostic and show hints/solutions are blocked. Complete it, then compare a final assessment after study.
-8. Show analytics and real-only CSV export, distinguishing simulated data.
-9. Present executed tests and limitations. Simulated progress is not measured learning effectiveness.
-
-## Submission archive
-
-Submit `SQLMentor.zip`. Rebuild it after any source changes with:
-
-```bat
-python scripts\package_submission.py
-```
-
-The archive contains the original ontology, application source, local frontend assets and licences, installation scripts, tests and academic reports. It excludes `.venv`, Git metadata, caches and `instance` (local databases, session key and generated credentials). These local files can remain on your computer for demonstrations. On a new computer, extract the archive and run `setup.bat`, then optionally generate demonstration accounts with `scripts\seed_demo_data.py`; passwords are generated for that installation.
