@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = (
     '.env.example', '.gitignore', 'app.py', 'config.py',
-    'IMPLEMENTATION_PROGRESS.md', 'pytest.ini', 'README.md',
+    'pytest.ini', 'README.md',
     'requirements.txt', 'requirements-lock.txt', 'run.bat', 'setup.bat',
     'SQLMentor.owl', 'SQLMentor.owl.sha256',
 )
