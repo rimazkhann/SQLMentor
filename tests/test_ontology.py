@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 def test_original_unchanged():
-    assert hashlib.sha256(Path('SQLMentor.owl').read_bytes()).hexdigest()==Path('docs/original_ontology.sha256').read_text().strip()
+    assert hashlib.sha256(Path('SQLMentor.owl').read_bytes()).hexdigest()==Path('SQLMentor.owl.sha256').read_text().strip()
 def test_counts(o):
     assert o.statistics==dict(classes=14,individuals=257,object_properties=11,data_properties=13,triples=1838,concepts=23,exercises=46,hints=138,misconceptions=23,resources=23,iri='https://example.org/ontologies/sql-tutor#')
 @pytest.mark.parametrize('name','SQLConcept BasicConcept FilteringConcept SortingConcept AggregationConcept GroupingConcept JoinConcept AdvancedConcept LearningLevel LearningResource Exercise Hint SQLMisconception Learner'.split())

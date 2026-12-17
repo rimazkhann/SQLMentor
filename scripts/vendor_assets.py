@@ -22,4 +22,6 @@ for name,url in assets.items():
  try:
   r=requests.get(url,timeout=30);r.raise_for_status();(p/name).write_bytes(r.content);print(name,len(r.content))
  except Exception as e: print(name,str(e))
-Path('docs/frontend_assets.json').write_text(__import__('json').dumps(assets,indent=2))
+reports = Path(__file__).resolve().parents[1] / 'instance' / 'reports'
+reports.mkdir(parents=True, exist_ok=True)
+(reports / 'frontend_assets.json').write_text(__import__('json').dumps(assets,indent=2))

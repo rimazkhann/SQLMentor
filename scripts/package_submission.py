@@ -8,14 +8,14 @@ ROOT_FILES = (
     '.env.example', '.gitignore', 'app.py', 'config.py',
     'IMPLEMENTATION_PROGRESS.md', 'pytest.ini', 'README.md',
     'requirements.txt', 'requirements-lock.txt', 'run.bat', 'setup.bat',
-    'SQLMentor.owl',
+    'SQLMentor.owl', 'SQLMentor.owl.sha256',
 )
-SOURCE_FOLDERS = ('application', 'database', 'docs', 'scripts', 'tests')
+SOURCE_FOLDERS = ('application', 'database', 'scripts', 'tests')
 EXCLUDED_PARTS = {'__pycache__', '.pytest_cache'}
 
 
 def build_submission():
-    expected_hash = (ROOT / 'docs/original_ontology.sha256').read_text().strip()
+    expected_hash = (ROOT / 'SQLMentor.owl.sha256').read_text().strip()
     if sha256((ROOT / 'SQLMentor.owl').read_bytes()).hexdigest() != expected_hash:
         raise RuntimeError('The original ontology integrity check failed.')
 
@@ -49,7 +49,7 @@ def build_submission():
 
     print(f'Submission ready: {destination}')
     print(f'{len(files)} files; {destination.stat().st_size:,} bytes')
-    print('Includes source, ontology, tests, reports and licensed frontend assets.')
+    print('Includes source, ontology, tests and licensed frontend assets.')
     print('Excludes installed packages, local databases, credentials and caches.')
     return destination
 
